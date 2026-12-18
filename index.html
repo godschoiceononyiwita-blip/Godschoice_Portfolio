@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Godschoice Ononyiwita portfolio</title>
+<meta name="claude:search" content="A four-page personal portfolio website with Home, Projects, About and Contact pages for a computer engineer moving into data analysis and engineering. It has a 3D animated hero with a tilting portrait, an interactive signal path loss chart, a filterable project grid, an experience timeline and copy-ready contact details. Also known as a resume site or personal portfolio.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: engineer's graph paper. One bold moment (hero type and the live path loss chart), everything else quiet. */
+:root{--bg:#f1f4f0;--surface:#ffffff;--ink:#0f1c2b;--muted:#515f6d;--line:#d3dad4;--accent:#c8400a;--accent-ink:#ffffff;--sig:#0a6b76;--grid:rgba(15,28,43,.06);--display:"Bricolage Grotesque","Helvetica Neue",Arial,sans-serif;--body:"IBM Plex Sans","Segoe UI",Arial,sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1620;--surface:#142130;--ink:#e8eef2;--muted:#9aa9b6;--line:#263748;--accent:#ff8d52;--accent-ink:#1b0c04;--sig:#55c7d3;--grid:rgba(232,238,242,.06);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1620;--surface:#142130;--ink:#e8eef2;--muted:#9aa9b6;--line:#263748;--accent:#ff8d52;--accent-ink:#1b0c04;--sig:#55c7d3;--grid:rgba(232,238,242,.06);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--body);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0;text-wrap:balance;letter-spacing:-.02em}
+p{margin:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:8px 14px;border-radius:6px;z-index:50}.skip:focus{left:12px}
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:700}
+.mono-mark{width:38px;height:38px;border-radius:9px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:500 .8rem var(--mono);letter-spacing:.04em;transition:transform .35s cubic-bezier(.3,1.6,.5,1),background .25s}
+.brand:hover .mono-mark{transform:rotate(-8deg) scale(1.08);background:var(--accent);color:var(--accent-ink)}
+nav.main{display:flex;gap:4px}
+nav.main a{position:relative;text-decoration:none;padding:8px 14px;font-weight:500;font-size:.95rem;color:var(--muted);transition:color .2s}
+nav.main a::after{content:"";position:absolute;left:14px;right:14px;bottom:3px;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+nav.main a:hover,nav.main a[aria-current="page"]{color:var(--ink)}
+nav.main a:hover::after,nav.main a[aria-current="page"]::after{transform:scaleX(1)}
+main{max-width:1120px;margin:0 auto;padding:0 20px}
+.route{display:none;padding:48px 0 72px}
+.route.on{display:block;animation:enter .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes enter{from{opacity:0;transform:perspective(1400px) rotateX(10deg) translateY(36px) scale(.98)}to{opacity:1;transform:none}}
+.label{font:500 .78rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--sig)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);position:relative;overflow:hidden;z-index:0;cursor:pointer;font-family:var(--body);font-size:1rem;background:transparent;color:var(--ink);transition:color .3s,transform .2s}
+.btn::before{content:"";position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .3s ease;z-index:-1}
+.btn:hover{color:var(--bg);transform:translateY(-2px)}.btn:hover::before{transform:none}
+.btn.solid{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.solid::before{background:var(--ink)}.btn.solid:hover{color:var(--bg);border-color:var(--ink)}
+.btn .arr{transition:transform .25s}.btn:hover .arr{transform:translateX(4px)}
+footer{border-top:1px solid var(--line);margin-top:24px}
+footer .in{max-width:1120px;margin:0 auto;padding:22px 20px;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;color:var(--muted);font-size:.9rem}
+@media (max-width:640px){.bar{flex-direction:column;align-items:flex-start;gap:6px}nav.main{margin-left:-14px;flex-wrap:wrap}}
+</style>
+<a class="skip" href="#home" data-skip>Skip to content</a>
+<header class="top"><div class="bar">
+<a class="brand" href="#home" aria-label="Godschoice Ononyiwita, home"><span class="mono-mark">GOO</span><span>Godschoice Ononyiwita</span></a>
+<nav class="main" aria-label="Main"><a href="#home">Home</a><a href="#projects">Projects</a><a href="#about">About me</a><a href="#contact">Contact</a></nav>
+</div></header>
+
+<main id="content">
+
+<!-- HOME -->
+<section class="route" id="home" data-title="Home" tabindex="-1">
+<style>
+.hero{position:relative;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px;border-radius:4px}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:40px;align-items:center;padding:56px 36px 64px 28px;overflow:hidden;isolation:isolate;border-radius:20px}
+#bg3d{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:.65;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%)}
+.hero .label{display:block;margin-bottom:18px}
+.photo{position:relative;margin:0 24px 24px 0;justify-self:center;width:calc(100% - 24px);max-width:420px;transform-style:preserve-3d;will-change:transform;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.photo::before{content:'';position:absolute;inset:0;transform:translate3d(24px,24px,-40px);border:2px solid var(--accent);border-radius:24px;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 16%,transparent),transparent 60%)}
+.photo img{position:relative;display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:24px;background:var(--line);box-shadow:0 40px 60px -30px rgba(0,0,0,.55)}
+.photo .glare{position:absolute;inset:0;border-radius:24px;background:radial-gradient(380px circle at var(--gx,50%) var(--gy,30%),rgba(255,255,255,.3),transparent 55%);mix-blend-mode:soft-light;opacity:0;transition:opacity .3s;pointer-events:none}
+.photo:hover .glare{opacity:1}
+.fl{position:absolute;z-index:3;font:500 .8rem var(--mono);padding:8px 14px;border-radius:12px;background:var(--surface);color:var(--ink);border:1px solid var(--line);box-shadow:0 18px 30px -14px rgba(0,0,0,.45);transform:translate3d(0,0,var(--z,60px));animation:bob 5s ease-in-out infinite;pointer-events:none;white-space:nowrap}
+.fl b{color:var(--accent)}
+.f1{left:-26px;top:14%;--z:90px}.f2{right:-14px;top:38%;--z:70px;animation-delay:-1.6s}.f3{left:-16px;bottom:16%;--z:110px;animation-delay:-3.2s}
+@keyframes bob{50%{transform:translate3d(0,-12px,var(--z,60px))}}
+@media (max-width:820px){.hero{grid-template-columns:1fr;padding:32px 20px 40px}.photo{max-width:340px}}
+.hero h1{font-size:clamp(2.5rem,7.2vw,5.4rem);font-weight:800;max-width:15ch}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lede{max-width:60ch;margin-top:22px;font-size:1.12rem;color:var(--muted)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.explorer{margin-top:44px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.1fr);gap:26px;transition:box-shadow .3s}
+.explorer:hover{box-shadow:0 18px 40px -22px rgba(0,0,0,.35)}
+.explorer h2{font-size:1.5rem;margin:8px 0 10px}
+.explorer p{color:var(--muted);font-size:.95rem}
+.ctrl{margin-top:18px}
+.ctrl label{display:flex;justify-content:space-between;font:500 .85rem var(--mono)}
+input[type=range]{width:100%;accent-color:var(--accent);margin-top:8px;cursor:pointer}
+.read{margin-top:14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.read div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.read b{display:block;font:500 1.25rem var(--mono);font-variant-numeric:tabular-nums}
+.read span{font:400 .72rem var(--mono);color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.note{font:400 .74rem var(--mono);color:var(--muted);margin-top:12px}
+canvas#pl{width:100%;height:330px;display:block;border-radius:10px;touch-action:pan-y}
+.stats{margin-top:44px;display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.stat{padding:22px 18px 22px 0;transition:background .3s,padding .3s}
+.stat:hover{padding-left:12px}
+.stat b{display:block;font:800 clamp(2rem,4vw,2.9rem)/1 var(--display);font-variant-numeric:tabular-nums}
+.stat span{display:block;margin-top:8px;color:var(--muted);font-size:.9rem;max-width:22ch}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:64px 0 22px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(1.8rem,3.5vw,2.5rem)}
+.linkmore{font-weight:600;text-decoration:none;border-bottom:2px solid var(--accent);padding-bottom:2px;transition:letter-spacing .25s}
+.linkmore:hover{letter-spacing:.02em}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.feat a{display:flex;flex-direction:column;gap:10px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.feat a:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 20px 36px -24px rgba(0,0,0,.45)}
+.feat h3{font-size:1.25rem}.feat p{color:var(--muted);font-size:.95rem}
+.feat .go{margin-top:auto;font-weight:600;color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:500 .82rem var(--mono);padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);transition:background .2s,color .2s,border-color .2s,transform .2s}
+.chip:hover{background:var(--ink);color:var(--bg);border-color:var(--ink);transform:translateY(-2px)}
+@media (max-width:760px){.explorer{grid-template-columns:1fr}}
+</style>
+<div class="hero">
+<canvas id="bg3d" aria-hidden="true"></canvas>
+<div class="hero-text">
+<span class="label">Computer engineer / data analysis / IoT</span>
+<h1>From radio signal to <em>reliable data.</em></h1>
+<p class="lede">I am Godschoice Ononyiwita, a Computer Engineering graduate from the University of Benin moving into data analysis and data engineering. I work in Python, SQL and Excel, and I test ideas against real field measurements.</p>
+<div class="cta"><a class="btn solid" href="#projects">View projects <span class="arr">&rarr;</span></a><a class="btn" href="#contact">Get in touch</a></div>
+</div>
+<figure class="photo"><img src="images/portrait.jpg" width="900" height="1125" alt="Portrait of Godschoice Ononyiwita in a burgundy shirt with arms crossed" fetchpriority="high"><span class="fl f1"><b>Py</b> Python</span><span class="fl f2"><b>SQL</b> queries</span><span class="fl f3"><b>IoT</b> signals</span></figure>
+</div>
+
+<div class="explorer">
+<div>
+<span class="label">Try it</span>
+<h2>How far does a signal travel?</h2>
+<p>My final year project compared 10 models that predict signal loss over distance. This chart uses the Log Distance form, the one I found most adaptable for industrial asset monitoring. Change the environment and watch the range change.</p>
+<div class="ctrl"><label for="nexp"><span>Path loss exponent (n)</span><span id="nval">3.0</span></label><input id="nexp" type="range" min="2" max="4" step="0.1" value="3"></div>
+<div class="read"><div><b id="rng">4.6 km</b><span>Range at 150 dB</span></div><div><b id="hov">--</b><span>Loss at pointer</span></div></div>
+<p class="note">Illustrative values for demonstration. They are not results from my thesis. Low n suits open ground, high n suits cluttered industrial sites.</p>
+</div>
+<canvas id="pl" role="img" aria-label="Chart of path loss in decibels against distance. Loss rises with distance, faster for a higher exponent."></canvas>
+</div>
+
+<div class="stats" aria-label="Highlights from my experience">
+<div class="stat"><b>10</b><span>propagation models compared in my final year project</span></div>
+<div class="stat"><b>98%</b><span>uptime kept across departmental systems</span></div>
+<div class="stat"><b>20%</b><span>faster task turnaround after a cloud workflow move</span></div>
+<div class="stat"><b>10,000+</b><span>beneficiaries served by an ICT team I led</span></div>
+</div>
+
+<div class="sec-head"><div><span class="label">Selected work</span><h2>Where I have shipped results</h2></div><a class="linkmore" href="#projects">All projects</a></div>
+<div class="feat">
+<a href="#projects"><span class="label">Research</span><h3>LPWAN propagation study</h3><p>Field measurements in Edo State used to compare 10 models for IoT sensor coverage.</p><span class="go">Read the case &rarr;</span></a>
+<a href="#projects"><span class="label">Data</span><h3>Student records migration</h3><p>Records moved into analytical frameworks and audited to 100% accuracy.</p><span class="go">Read the case &rarr;</span></a>
+<a href="#projects"><span class="label">Systems</span><h3>Cloud workflow migration</h3><p>Manual processes moved online for a team of 10, cutting turnaround by 20%.</p><span class="go">Read the case &rarr;</span></a>
+</div>
+
+<div class="sec-head"><div><span class="label">Toolkit</span><h2>What I work with</h2></div></div>
+<div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Advanced Excel</span><span class="chip">Excel macros</span><span class="chip">Data cleaning</span><span class="chip">Data visualisation</span><span class="chip">Reporting</span><span class="chip">Industrial IoT</span><span class="chip">LPWAN modelling</span><span class="chip">Network troubleshooting</span><span class="chip">Technical documentation</span><span class="chip">Project management</span></div>
+</section>
+
+<!-- PROJECTS -->
+<section class="route" id="projects" data-title="Projects" tabindex="-1">
+<style>
+.pg-head{max-width:62ch;margin-bottom:28px}.pg-head h1{font-size:clamp(2.2rem,5vw,3.6rem);margin:8px 0 14px}.pg-head p{color:var(--muted);font-size:1.08rem}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.filters button{font:500 .85rem var(--mono);padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;transition:all .2s}
+.filters button:hover{border-color:var(--ink);transform:translateY(-2px)}
+.filters button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;display:flex;flex-direction:column;gap:12px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .3s,box-shadow .35s}
+.card::before{content:"";position:absolute;left:0;top:0;height:4px;width:100%;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .4s ease}
+.card:hover{transform:translateY(-7px);border-color:var(--accent);box-shadow:0 24px 40px -26px rgba(0,0,0,.5)}
+.card:hover::before{transform:scaleX(1)}
+.card.wide{grid-column:span 2}
+.card.hide{display:none}
+.card.show{animation:enter .45s ease both}
+.card .meta{display:flex;justify-content:space-between;gap:10px;font:500 .75rem var(--mono);color:var(--muted)}
+.card .num{color:var(--accent)}
+.card h2{font-size:1.4rem}.card.wide h2{font-size:1.8rem}
+.card p{color:var(--muted);font-size:.97rem}
+.card ul{margin:0;padding-left:1.1rem;color:var(--ink);font-size:.95rem;display:grid;gap:6px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:6px}
+.tags span{font:500 .72rem var(--mono);padding:4px 9px;border-radius:6px;background:var(--bg);border:1px solid var(--line)}
+.out{font-weight:600;color:var(--sig);font-size:.95rem}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card.wide{grid-column:span 2}}
+@media (max-width:600px){.grid{grid-template-columns:1fr}.card.wide{grid-column:auto}}
+</style>
+<div class="pg-head"><span class="label">Projects and case work</span><h1>Work I can show, with the result first.</h1><p>One research project and five pieces of delivery work from my roles. Each one lists what I did and what changed.</p></div>
+<div class="filters" role="group" aria-label="Filter projects">
+<button type="button" aria-pressed="true" data-f="all">All</button><button type="button" aria-pressed="false" data-f="research">Research</button><button type="button" aria-pressed="false" data-f="data">Data</button><button type="button" aria-pressed="false" data-f="systems">Systems</button><button type="button" aria-pressed="false" data-f="community">Community</button>
+</div>
+<div class="grid" id="pgrid">
+<article class="card wide" data-cat="research">
+<div class="meta"><span class="num">01</span><span>Final year project, B.Eng, University of Benin</span></div>
+<h2>LPWAN propagation model evaluation</h2>
+<p>A comparison of empirical propagation models for deploying low-power, long-range networks in selected environments across Edo State.</p>
+<ul><li>Evaluated 10 empirical propagation models to find the best signal coverage for IoT sensors in different terrains.</li><li>Ran field measurement campaigns in urban and industrial environments to calibrate the models and reduce path loss error.</li></ul>
+<p class="out">Result: the Log Distance Model was the most adaptable for long-range, low-power industrial asset monitoring.</p>
+<div class="tags"><span>IoT</span><span>LPWAN</span><span>Field measurement</span><span>Model calibration</span></div>
+</article>
+<article class="card" data-cat="data">
+<div class="meta"><span class="num">02</span><span>NYSC, University of Benin</span></div>
+<h2>Student records migration and audit</h2>
+<ul><li>Moved student records into analytical frameworks.</li><li>Audited the data for academic reviews.</li><li>Automated voucher processing with Excel macros and formulas.</li></ul>
+<p class="out">Result: 100% record accuracy and 98% system uptime.</p>
+<div class="tags"><span>Excel macros</span><span>Data audit</span><span>Migration</span></div>
+</article>
+<article class="card" data-cat="systems">
+<div class="meta"><span class="num">03</span><span>Fegoken Digital, 2023</span></div>
+<h2>Cloud workflow migration</h2>
+<ul><li>Led a multi-disciplinary team of 10.</li><li>Set up shared tracking systems for real-time performance monitoring.</li><li>Moved manual workflows to cloud-based tools.</li></ul>
+<p class="out">Result: task turnaround time down by 20%.</p>
+<div class="tags"><span>Operations</span><span>Cloud tools</span><span>Team lead</span></div>
+</article>
+<article class="card" data-cat="systems community">
+<div class="meta"><span class="num">04</span><span>EDSG and ANPA Free Medical Outreach, 2022</span></div>
+<h2>Outreach ICT and network support</h2>
+<ul><li>Led the ICT unit for a large medical outreach.</li><li>Fixed network connectivity problems in remote locations.</li></ul>
+<p class="out">Result: data access kept running for 10,000+ beneficiaries.</p>
+<div class="tags"><span>Networking</span><span>Team lead</span><span>Volunteer</span></div>
+</article>
+<article class="card" data-cat="data community">
+<div class="meta"><span class="num">05</span><span>DAGOMO Foundation, 2022 to 2024</span></div>
+<h2>Medical mission data analytics</h2>
+<ul><li>Analysed mission datasets on beneficiary reach.</li><li>Produced technical reports for healthcare decisions.</li><li>Solved live network and database issues.</li></ul>
+<p class="out">Result: 100% connectivity for field staff.</p>
+<div class="tags"><span>Data analysis</span><span>Reporting</span><span>Volunteer</span></div>
+</article>
+<article class="card" data-cat="community">
+<div class="meta"><span class="num">06</span><span>Just Us Girls Global Network, 2026 to now</span></div>
+<h2>Community programmes for girls and young women</h2>
+<ul><li>Lead projects from planning to evaluation across Edo State.</li><li>Coordinate volunteers, timelines, budgets and partners.</li></ul>
+<p class="out">Ongoing: delivery on schedule with clear reporting.</p>
+<div class="tags"><span>Project management</span><span>Budgeting</span><span>Stakeholders</span></div>
+</article>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section class="route" id="about" data-title="About me" tabindex="-1">
+<style>
+.about-top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:40px;align-items:start}
+.about-top h1{font-size:clamp(2.2rem,5vw,3.6rem);margin:8px 0 18px}
+.about-top p{color:var(--muted);font-size:1.06rem;margin-bottom:14px;max-width:62ch}
+.about-side{display:grid;gap:22px}
+.fact{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px;display:grid;gap:14px;transition:transform .3s,box-shadow .3s}
+.fact:hover{transform:translateY(-4px);box-shadow:0 20px 36px -26px rgba(0,0,0,.5)}
+.fact dt{font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--sig)}
+.fact dd{margin:2px 0 0;font-weight:500}
+.tl{margin:0;padding:0;list-style:none;border-left:2px solid var(--line);display:grid;gap:6px}
+.tl li{position:relative;padding:14px 0 14px 28px;transition:transform .3s}
+.tl li::before{content:"";position:absolute;left:-7px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--ink);transition:background .25s,transform .25s}
+.tl li:hover{transform:translateX(6px)}.tl li:hover::before{background:var(--accent);border-color:var(--accent);transform:scale(1.3)}
+.tl .when{font:500 .78rem var(--mono);color:var(--muted)}
+.tl h3{font-size:1.15rem;margin:2px 0 4px}.tl p{color:var(--muted);font-size:.95rem;max-width:68ch}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;transition:transform .3s,border-color .3s}
+.box:hover{transform:translateY(-4px);border-color:var(--sig)}
+.box h3{font-size:1.1rem;margin-bottom:10px}
+.box ul{margin:0;padding-left:1.1rem;color:var(--muted);font-size:.95rem;display:grid;gap:5px}
+@media (max-width:820px){.about-top{grid-template-columns:1fr}}
+</style>
+<div class="about-top">
+<div>
+<span class="label">About me</span>
+<h1>Careful with data, curious about signals.</h1>
+<p>I studied Computer Engineering at the University of Benin and graduated with Second Class Honours (Upper Division). My final year research on LPWAN coverage taught me to collect messy field data, clean it, and test models against it.</p>
+<p>Since then I have worked in operations, IT support and administration. I migrated records, automated spreadsheets, moved teams to cloud tools and supported large medical outreaches. I also work as a Virtual Assistant, which keeps my communication and organisation sharp.</p>
+<p>I am now building my path into data analysis and data engineering. I am open to jobs, internships and further study.</p>
+</div>
+<div class="about-side">
+<figure class="photo"><img src="images/portrait.jpg" width="900" height="1125" alt="Portrait of Godschoice Ononyiwita" loading="lazy"></figure>
+<dl class="fact">
+<div><dt>Based in</dt><dd>Benin City, Edo State, Nigeria</dd></div>
+<div><dt>Degree</dt><dd>B.Eng Computer Engineering, University of Benin</dd></div>
+<div><dt>Focus</dt><dd>Data analysis, data engineering, IIoT</dd></div>
+<div><dt>Open to</dt><dd>Jobs, internships, further study</dd></div>
+</dl>
+</div>
+</div>
+
+<div class="sec-head" style="margin-top:56px"><div><span class="label">Experience</span><h2>Where I have worked</h2></div></div>
+<ol class="tl">
+<li><span class="when">Apr 2026 to now</span><h3>Project Team Lead, Just Us Girls Global Network (Edo Tribe)</h3><p>Lead community programmes for children, young women and girls, from planning to evaluation, with budgets, teams and partners.</p></li>
+<li><span class="when">Jul 2024 to Jun 2025</span><h3>Corps Member (NYSC), University of Benin</h3><p>Migrated and audited student records, kept systems at 98% uptime and automated voucher processing in Excel.</p></li>
+<li><span class="when">Jan 2023 to Dec 2023</span><h3>Operations Manager, Fegoken Digital</h3><p>Led a team of 10 and cut task turnaround time by 20% by moving manual workflows to the cloud.</p></li>
+<li><span class="when">Aug 2022</span><h3>IT Support Personnel (Contract), Soundgod World Tech</h3><p>Configured audio-visual networks for corporate events and fixed faults live with no downtime.</p></li>
+<li><span class="when">Jan 2022 to Jul 2022</span><h3>IT Engineering Intern, Ceroxx Technologies</h3><p>Analysed and visualised client data in Excel and maintained PHP-based web frameworks and CMS plugins.</p></li>
+<li><span class="when">Mar 2022 to May 2022</span><h3>ICT Unit Lead (Volunteer), EDSG and ANPA Free Medical Outreach</h3><p>Led ICT for an outreach serving 10,000+ beneficiaries.</p></li>
+<li><span class="when">Jan 2022 to 2024</span><h3>ICT Volunteer, DAGOMO Foundation Nigeria LTD/GTE</h3><p>Supported field networks and analysed mission datasets for technical reports.</p></li>
+<li><span class="when">Aug 2022 to now</span><h3>Community Trainer, Google Developers Group (GDG) Benin</h3><p>Community building around digital transformation in energy and IoT research.</p></li>
+</ol>
+
+<div class="sec-head"><div><span class="label">Skills and credentials</span><h2>Toolkit and training</h2></div></div>
+<div class="cols">
+<div class="box"><h3>Data and analytics</h3><ul><li>Python (data analysis)</li><li>SQL</li><li>Advanced Excel, macros, VLOOKUP</li><li>Data cleaning, visualisation, reporting</li></ul></div>
+<div class="box"><h3>Engineering and systems</h3><ul><li>Industrial IoT (IIoT)</li><li>LPWAN propagation modelling</li><li>Network troubleshooting</li><li>Systems automation, cloud migration</li></ul></div>
+<div class="box"><h3>Professional</h3><ul><li>Technical documentation</li><li>Project management</li><li>Virtual assistance</li><li>Stakeholder collaboration, audit support, HSE risk assessment</li></ul></div>
+<div class="box"><h3>Certifications</h3><ul><li>Beingcert Certified Python Developer, 2026</li><li>Executive Virtual Assistance, She Leads Africa and Jobberman, 2026</li><li>Google IT Support, 2022</li><li>Project Management Professional, 2025</li><li>Human Resource Management, 2025</li><li>Customer Service Relationship Management, 2025</li><li>Human Safety and Environment, Levels 1 to 3, 2025</li><li>Jobberman Soft Skills Training, 2023</li></ul></div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section class="route" id="contact" data-title="Contact" tabindex="-1">
+<style>
+.c-wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px;align-items:start}
+.c-wrap h1{font-size:clamp(2.4rem,6vw,4.4rem);font-weight:800;margin:8px 0 18px}
+.c-wrap h1 em{font-style:normal;color:var(--accent)}
+.c-wrap>div>p{color:var(--muted);font-size:1.08rem;max-width:48ch}
+.ways{display:grid;gap:12px;margin-top:26px}
+.way{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px 18px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.way:hover{transform:translateX(8px);border-color:var(--accent);box-shadow:0 16px 30px -24px rgba(0,0,0,.5)}
+.way small{display:block;font:500 .72rem var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--sig)}
+.way span.v{font-weight:600;word-break:break-all}
+.way button{font:500 .8rem var(--mono);padding:7px 12px;border-radius:8px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .2s,color .2s}
+.way button:hover{background:var(--ink);color:var(--bg)}
+form.msg{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:24px;display:grid;gap:14px}
+form.msg h2{font-size:1.4rem}
+form.msg label{font:500 .78rem var(--mono);text-transform:uppercase;letter-spacing:.06em;color:var(--muted);display:grid;gap:6px}
+form.msg input,form.msg textarea,form.msg select{font:400 1rem var(--body);padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);transition:border-color .2s,box-shadow .2s;width:100%}
+form.msg input:focus,form.msg textarea:focus,form.msg select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+form.msg textarea{min-height:130px;resize:vertical}
+.hint{font-size:.88rem;color:var(--muted);min-height:1.3em}
+@media (max-width:860px){.c-wrap{grid-template-columns:1fr}}
+</style>
+<div class="c-wrap">
+<div>
+<span class="label">Contact</span>
+<h1>Let us talk about <em>your data.</em></h1>
+<p>I am open to data analysis and engineering roles, internships, further study and virtual assistant work. Email is the fastest way to reach me.</p>
+<div class="ways">
+<div class="way"><div><small>Email</small><span class="v">godschoiceononyiwita@gmail.com</span></div><button type="button" data-copy="godschoiceononyiwita@gmail.com">Copy</button></div>
+<div class="way"><div><small>Phone</small><span class="v">07062688679</span></div><button type="button" data-copy="07062688679">Copy</button></div>
+<div class="way"><div><small>Location</small><span class="v">Ugbowo, Benin City, Edo State</span></div></div>
+</div>
+</div>
+<form class="msg" id="msgform" novalidate>
+<h2>Draft your message</h2>
+<label for="m-name">Your name<input id="m-name" autocomplete="name" placeholder="Ada Okafor"></label>
+<label for="m-topic">Reason<select id="m-topic"><option>Job opportunity</option><option>Internship</option><option>Further study</option><option>Virtual assistant work</option><option>Something else</option></select></label>
+<label for="m-text">Message<textarea id="m-text" placeholder="Tell me about the role or project."></textarea></label>
+<button class="btn solid" type="submit">Copy message <span class="arr">&rarr;</span></button>
+<p class="hint" id="hint" role="status">This page cannot send email. The button copies your message so you can paste it into an email to me.</p>
+</form>
+</div>
+</section>
+
+</main>
+<style>
+.photo img{cursor:zoom-in}
+.photo::after{content:"View full screen";position:absolute;right:12px;bottom:12px;z-index:2;font:500 .72rem var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(15,28,43,.78);color:#fff;opacity:0;transform:translateY(6px);transition:opacity .25s,transform .25s;pointer-events:none}
+.photo:hover::after,.photo:focus-within::after{opacity:1;transform:none}
+#lb{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:rgba(6,12,20,.94);opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;cursor:zoom-out}
+#lb.open{opacity:1;visibility:visible}
+#lb img{max-width:96vw;max-height:96vh;width:auto;height:auto;object-fit:contain;border-radius:10px;transform:scale(.94);transition:transform .35s cubic-bezier(.2,.7,.2,1);box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#lb.open img{transform:none}
+#lb button{position:absolute;top:16px;right:16px;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,.7);background:rgba(255,255,255,.08);color:#fff;font-size:1.5rem;line-height:1;cursor:pointer;transition:background .2s,transform .2s}
+#lb button:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);transform:rotate(90deg)}
+</style>
+<div id="lb" role="dialog" aria-modal="true" aria-label="Portrait, full screen"><img alt="Portrait of Godschoice Ononyiwita, full screen" src="images/portrait.jpg"><button type="button" aria-label="Close full screen">&times;</button></div>
+<script>
+(function(){
+  var lb=document.getElementById("lb"),btn=lb.querySelector("button"),last=null;
+  function open(from){last=from;lb.classList.add("open");btn.focus()}
+  function close(){lb.classList.remove("open");if(last)last.focus()}
+  document.querySelectorAll(".photo img").forEach(function(im){
+    im.tabIndex=0;im.setAttribute("role","button");im.setAttribute("aria-label","View portrait full screen");
+    im.addEventListener("click",function(){open(im)});
+    im.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();open(im)}});
+  });
+  lb.addEventListener("click",close);
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&lb.classList.contains("open"))close()});
+})();
+</script>
+<style>
+.brand:hover .mono-mark{transform:perspective(220px) rotateY(360deg) scale(1.08);transition:transform .8s cubic-bezier(.2,.7,.2,1),background .25s}
+.btn{box-shadow:0 5px 0 rgba(15,28,43,.22)}
+.btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(15,28,43,.22)}
+.btn.solid{box-shadow:0 5px 0 color-mix(in srgb,var(--accent) 55%,#000)}
+.btn.solid:active{box-shadow:0 2px 0 color-mix(in srgb,var(--accent) 55%,#000)}
+.hero .photo{animation:sway 9s ease-in-out infinite}
+.photo.hot{animation:none}
+@keyframes sway{0%,100%{transform:perspective(1000px) rotateY(-8deg) rotateX(3deg)}50%{transform:perspective(1000px) rotateY(8deg) rotateX(-3deg)}}
+.feat a,.box,.fact{position:relative}
+.card::after,.feat a::after,.box::after,.fact::after{content:'';position:absolute;inset:0;border-radius:inherit;background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.2),transparent 60%);opacity:0;transition:opacity .3s;pointer-events:none}
+.card:hover::after,.feat a:hover::after,.box:hover::after,.fact:hover::after{opacity:1}
+.stat b{display:inline-block;transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+.stat:hover b{transform:perspective(500px) translateZ(24px) rotateX(-8deg)}
+</style>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function col(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+
+  /* 3D tilt on portrait and cards */
+  document.querySelectorAll('.photo').forEach(function(p){
+    var gl=document.createElement('span');gl.className='glare';p.appendChild(gl);
+    if(reduce)return;
+    p.addEventListener('pointerenter',function(e){if(e.pointerType!=='touch')p.classList.add('hot')});
+    p.addEventListener('pointerleave',function(){p.classList.remove('hot');p.style.transform=''});
+    p.addEventListener('pointermove',function(e){
+      if(e.pointerType==='touch')return;
+      var r=p.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+      p.style.setProperty('--gx',px*100+'%');p.style.setProperty('--gy',py*100+'%');
+      p.style.transform='perspective(1000px) rotateX('+((.5-py)*18)+'deg) rotateY('+((px-.5)*18)+'deg)';
+    });
+  });
+  if(!reduce)document.querySelectorAll('.card,.feat a,.box,.fact').forEach(function(el){
+    el.addEventListener('pointermove',function(e){
+      if(e.pointerType==='touch')return;
+      var r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width,py=(e.clientY-r.top)/r.height;
+      el.style.setProperty('--mx',px*100+'%');el.style.setProperty('--my',py*100+'%');
+      el.style.transform='perspective(900px) rotateX('+((.5-py)*9)+'deg) rotateY('+((px-.5)*9)+'deg) translateY(-6px)';
+    });
+    el.addEventListener('pointerleave',function(){el.style.transform=''});
+  });
+
+  /* count-up on the highlights */
+  function counters(){
+    if(reduce)return;
+    document.querySelectorAll('#home .stat b').forEach(function(b){
+      var fin=b.getAttribute('data-fin')||b.textContent;b.setAttribute('data-fin',fin);
+      var m=fin.match(/^(\d[\d,]*)(.*)$/);if(!m)return;
+      var end=parseInt(m[1].replace(/,/g,''),10),suf=m[2],t0=performance.now();
+      (function s(n){var p=Math.min(1,(n-t0)/1400),e=1-Math.pow(1-p,3);b.textContent=Math.round(end*e).toLocaleString('en-US')+suf;if(p<1)requestAnimationFrame(s);else b.textContent=fin})(t0);
+    });
+  }
+  window.addEventListener('hashchange',function(){if(!location.hash||location.hash==='#home')counters()});
+  counters();
+
+  /* 3D signal terrain behind the hero */
+  var cv=document.getElementById('bg3d');
+  if(!window.THREE||!cv)return;
+  var hero=cv.parentElement,R;
+  try{R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true})}catch(e){cv.style.display='none';return}
+  R.setPixelRatio(Math.min(window.devicePixelRatio||1,1.75));
+  var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(48,1,.1,100);
+  cam.position.set(0,5.2,10);cam.lookAt(0,0,0);
+  var g=new THREE.PlaneGeometry(30,18,70,42);g.rotateX(-Math.PI/2);
+  var pos=g.attributes.position,base=pos.array.slice();
+  var mat=new THREE.MeshBasicMaterial({color:0x0a6b76,wireframe:true,transparent:true,opacity:.55});
+  var mesh=new THREE.Mesh(g,mat);mesh.position.y=-1.2;scene.add(mesh);
+  var ico=new THREE.Mesh(new THREE.IcosahedronGeometry(.9,1),new THREE.MeshBasicMaterial({color:0xc8400a,wireframe:true,transparent:true,opacity:.9}));
+  ico.position.set(4.2,2.2,-2);scene.add(ico);
+  var oct=new THREE.Mesh(new THREE.OctahedronGeometry(.55,0),new THREE.MeshBasicMaterial({color:0x0a6b76,wireframe:true,transparent:true,opacity:.9}));
+  oct.position.set(-5.5,1.6,-1);scene.add(oct);
+  var ring=new THREE.Mesh(new THREE.TorusGeometry(1,.012,6,90),new THREE.MeshBasicMaterial({color:0xc8400a,transparent:true}));
+  ring.rotation.x=Math.PI/2;ring.position.set(4.2,-.9,-2);scene.add(ring);
+  function theme(){var s=col('--sig'),a=col('--accent');mat.color.set(s);oct.material.color.set(s);ico.material.color.set(a);ring.material.color.set(a)}
+  theme();
+  if(window.matchMedia)matchMedia('(prefers-color-scheme:dark)').addEventListener('change',theme);
+  var lw=0,lh=0,mx=0,my=0,cx=0,cy=0,t0=performance.now();
+  hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();mx=(e.clientX-r.left)/r.width-.5;my=(e.clientY-r.top)/r.height-.5});
+  function frame(now){
+    requestAnimationFrame(frame);
+    if(document.hidden||!document.getElementById('home').classList.contains('on'))return;
+    var w=hero.clientWidth,h=hero.clientHeight;if(!w||!h)return;
+    if(w!==lw||h!==lh){lw=w;lh=h;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+    var t=reduce?3:(now-t0)/1000,a=pos.array,i,x,z,d;
+    for(i=0;i<pos.count;i++){x=base[i*3];z=base[i*3+2];d=Math.sqrt((x-4.2)*(x-4.2)+(z+2)*(z+2));
+      a[i*3+1]=Math.sin(x*.45+t*.9)*.35+Math.cos(z*.6+t*.7)*.3+Math.sin(d*2.2-t*3)*Math.exp(-d*.22)*.55}
+    pos.needsUpdate=true;
+    cx+=(mx-cx)*.05;cy+=(my-cy)*.05;
+    cam.position.x=cx*3;cam.position.y=5.2-cy*1.5;cam.lookAt(0,0,0);
+    ico.rotation.x=t*.4;ico.rotation.y=t*.6;ico.position.y=2.2+Math.sin(t)*.2;
+    oct.rotation.y=-t*.7;oct.rotation.z=t*.3;oct.position.y=1.6+Math.cos(t*.8)*.2;
+    var s=(t*.5)%1;ring.scale.setScalar(.2+s*6);ring.material.opacity=(1-s)*.8;
+    R.render(scene,cam);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+<footer><div class="in"><span>Godschoice Orero-Oghene Ononyiwita</span><span>Computer Engineer | Data Analysis | Benin City, Nigeria</span></div></footer>
+
+<script>
+(function(){
+  var routes=["home","projects","about","contact"],links=document.querySelectorAll("nav.main a");
+  function show(){
+    var h=(location.hash||"#home").slice(1); if(routes.indexOf(h)<0)h="home";
+    document.querySelectorAll(".route").forEach(function(s){s.classList.toggle("on",s.id===h)});
+    links.forEach(function(a){a.getAttribute("href")==="#"+h?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")});
+    var s=document.getElementById(h);document.title=s.dataset.title+" | Godschoice Ononyiwita";
+    window.scrollTo({top:0,behavior:"auto"});
+    if(h==="home")draw();
+  }
+  window.addEventListener("hashchange",show);
+  document.querySelector("[data-skip]").addEventListener("click",function(e){e.preventDefault();document.getElementById("content").scrollIntoView()});
+
+  /* project filters */
+  var fb=document.querySelectorAll(".filters button"),cards=document.querySelectorAll("#pgrid .card");
+  fb.forEach(function(b){b.addEventListener("click",function(){
+    fb.forEach(function(x){x.setAttribute("aria-pressed",x===b?"true":"false")});
+    var f=b.dataset.f;
+    cards.forEach(function(c){var ok=f==="all"||c.dataset.cat.split(" ").indexOf(f)>-1;c.classList.toggle("hide",!ok);c.classList.remove("show");if(ok){void c.offsetWidth;c.classList.add("show")}});
+  })});
+
+  /* copy helpers */
+  function copy(t,done){
+    function fb2(){var a=document.createElement("textarea");a.value=t;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}a.remove();done(ok)}
+    try{navigator.clipboard.writeText(t).then(function(){done(true)},fb2)}catch(e){fb2()}
+  }
+  document.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){
+    copy(b.dataset.copy,function(ok){b.textContent=ok?"Copied":"Select text";setTimeout(function(){b.textContent="Copy"},1600)})})});
+  document.getElementById("msgform").addEventListener("submit",function(e){
+    e.preventDefault();
+    var n=document.getElementById("m-name").value.trim()||"[Your name]",t=document.getElementById("m-topic").value,m=document.getElementById("m-text").value.trim()||"[Your message]";
+    var txt="To: godschoiceononyiwita@gmail.com\nSubject: "+t+"\n\nHello Godschoice,\n\n"+m+"\n\nRegards,\n"+n;
+    copy(txt,function(ok){document.getElementById("hint").textContent=ok?"Copied. Paste it into a new email to godschoiceononyiwita@gmail.com.":"Could not copy. Select the text in the fields and copy it by hand."});
+  });
+
+  /* path loss chart: PL(d) = PL0 + 10 n log10(d/d0), PL0 = 100 dB at d0 = 100 m (illustrative) */
+  var cv=document.getElementById("pl"),ctx=cv.getContext("2d"),sl=document.getElementById("nexp"),PL0=100,D0=100,TH=150,hoverX=null;
+  var X0=1,X1=5,Y0=40,Y1=220;
+  function pl(d,n){return PL0+10*n*Math.log10(d/D0)}
+  function col(v){return getComputedStyle(document.documentElement).getPropertyValue(v).trim()}
+  function fmt(m){return m>=1000?(m/1000).toFixed(m>=10000?0:1)+" km":Math.round(m)+" m"}
+  function draw(){
+    if(!cv.offsetParent)return;
+    var dpr=window.devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;
+    cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+    var n=parseFloat(sl.value),L=46,R=14,T=14,B=34,pw=w-L-R,ph=h-T-B;
+    var ink=col("--ink"),mut=col("--muted"),line=col("--line"),acc=col("--accent"),sig=col("--sig"),sf=col("--surface");
+    function X(lg){return L+(lg-X0)/(X1-X0)*pw}function Y(v){return T+(1-(v-Y0)/(Y1-Y0))*ph}
+    ctx.clearRect(0,0,w,h);ctx.font="11px "+col("--mono");ctx.textBaseline="middle";
+    ctx.strokeStyle=line;ctx.fillStyle=mut;ctx.lineWidth=1;
+    [40,80,120,160,200].forEach(function(v){ctx.beginPath();ctx.moveTo(L,Y(v));ctx.lineTo(w-R,Y(v));ctx.stroke();ctx.textAlign="right";ctx.fillText(v,L-8,Y(v))});
+    [[1,"10 m"],[2,"100 m"],[3,"1 km"],[4,"10 km"],[5,"100 km"]].forEach(function(t){ctx.beginPath();ctx.moveTo(X(t[0]),T);ctx.lineTo(X(t[0]),T+ph);ctx.stroke();ctx.textAlign=t[0]===1?"left":t[0]===5?"right":"center";ctx.fillText(t[1],X(t[0]),h-14)});
+    ctx.save();ctx.translate(12,T+ph/2);ctx.rotate(-Math.PI/2);ctx.textAlign="center";ctx.fillText("Path loss (dB)",0,0);ctx.restore();
+    ctx.save();ctx.beginPath();ctx.rect(L,T,pw,ph);ctx.clip();
+    function curve(nn,c,wd,dash){ctx.beginPath();for(var i=0;i<=120;i++){var lg=X0+(X1-X0)*i/120,v=pl(Math.pow(10,lg),nn);i?ctx.lineTo(X(lg),Y(v)):ctx.moveTo(X(lg),Y(v))}ctx.setLineDash(dash||[]);ctx.strokeStyle=c;ctx.lineWidth=wd;ctx.stroke();ctx.setLineDash([])}
+    curve(2,line,1.5,[4,4]);curve(4,line,1.5,[4,4]);
+    ctx.strokeStyle=sig;ctx.lineWidth=1.5;ctx.setLineDash([6,5]);ctx.beginPath();ctx.moveTo(L,Y(TH));ctx.lineTo(w-R,Y(TH));ctx.stroke();ctx.setLineDash([]);
+    curve(n,acc,3.5);
+    var rg=D0*Math.pow(10,(TH-PL0)/(10*n)),lr=Math.log10(rg);
+    ctx.fillStyle=sf;ctx.strokeStyle=acc;ctx.lineWidth=3;ctx.beginPath();ctx.arc(X(lr),Y(TH),6,0,7);ctx.fill();ctx.stroke();
+    ctx.restore();
+    ctx.fillStyle=sig;ctx.textAlign="left";ctx.fillText("150 dB link limit",L+8,Y(TH)-10);
+    ctx.fillStyle=mut;ctx.fillText("n = 2",L+8,Y(pl(10,2))-10);ctx.textAlign="right";ctx.fillText("n = 4",w-R-6,Y(pl(Math.pow(10,4.7),4))+14);
+    document.getElementById("rng").textContent=fmt(rg);document.getElementById("nval").textContent=n.toFixed(1);
+    if(hoverX!==null){var lg2=Math.min(X1,Math.max(X0,X0+(hoverX-L)/pw*(X1-X0))),d=Math.pow(10,lg2),v2=pl(d,n);
+      ctx.strokeStyle=ink;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(X(lg2),T);ctx.lineTo(X(lg2),T+ph);ctx.stroke();
+      ctx.fillStyle=ink;ctx.beginPath();ctx.arc(X(lg2),Y(v2),5,0,7);ctx.fill();
+      document.getElementById("hov").textContent=Math.round(v2)+" dB at "+fmt(d)}
+    else document.getElementById("hov").textContent="--";
+  }
+  sl.addEventListener("input",draw);
+  cv.addEventListener("pointermove",function(e){hoverX=e.clientX-cv.getBoundingClientRect().left;draw()});
+  cv.addEventListener("pointerleave",function(){hoverX=null;draw()});
+  window.addEventListener("resize",draw);
+  if(window.matchMedia)window.matchMedia("(prefers-color-scheme:dark)").addEventListener("change",draw);
+  show();
+})();
+</script>
+</body>
+</html>
